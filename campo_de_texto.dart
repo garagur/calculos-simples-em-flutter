@@ -22,36 +22,31 @@ class Pensando extends StatefulWidget {
 }
 
 class _PensandoState extends State<Pensando> {
-  //  tela simples para testar
-  //  label, campo de texto e botâo
-  //  ao apertar no botâo, coloca o conteúdo
-  // do campo de texto na label
+
   TextEditingController controlador1 = TextEditingController();
   TextEditingController controlador2 = TextEditingController();
   TextEditingController controlador3 = TextEditingController();
   TextEditingController controlador4 = TextEditingController();
 
-  double varlgaso = 0;
-  double varlalcool = 0;
-  double rendgaso = 0;
-  double rendalco = 0;
-  String resposta1 = '';
-  double valorrr = 0;
+  double varlorgasolina = 0;
+  double varloretanol = 0;
+  double rendimentogasolina = 0;
+  double renddimentoetanol = 0;
+  double valorcalc = 0;
+  String Resposta = '';
   void windows() {
-    // atualizar tela
-    setState(() {
-      varlgaso = double.parse(controlador1.text);
-      varlalcool = double.parse(controlador2.text);
-      rendgaso = double.parse(controlador3.text);
-      rendalco = double.parse(controlador4.text);
 
-      resposta1 = valorrr.toString();
-      if ((varlgaso * rendgaso) > (varlalcool * rendalco)) {
-        valorrr = varlgaso * rendgaso;
-        resposta1 = (valorrr.toString() + "gasolina é mais melhor recomendo");
+    setState(() {
+      varlorgasolina = double.parse(controlador1.text);
+      varloretanol = double.parse(controlador2.text);
+      rendimentogasolina = double.parse(controlador3.text);
+      renddimentoetanol = double.parse(controlador4.text);
+      if ((varlorgasolina * rrendimentogasolina ) > (varloretanol * renddimentoetanol)) {
+        valorcalc = varlorgasolina * rendimentogasolina ;
+        resposta = (valorrr.toString() + "gasolina é o recomendado");
       } else {
-        valorrr = varlalcool * rendalco;
-        resposta1 = (valorrr.toString() + "allcool é mais melhor recomendo");
+        valorcalc = varloretanol * renddimentoetanol;
+        Resposta = (valorrr.toString() + "etanol é o recomendado");
       }
       ;
     });
@@ -68,11 +63,8 @@ class _PensandoState extends State<Pensando> {
             child: Card(
               margin: EdgeInsets.all(10),
               child: TextField(
-                // objeto para controle de entrada
                 controller: controlador1,
-                // tipo do teclado virtual
                 keyboardType: TextInputType.text,
-                // estilo do campo
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
                   labelText: "inseri o rendimento com gasolina",
@@ -87,14 +79,11 @@ class _PensandoState extends State<Pensando> {
             child: Card(
               margin: EdgeInsets.all(10),
               child: TextField(
-                // objeto para controle de entrada
                 controller: controlador2,
-                // tipo do teclado virtual
                 keyboardType: TextInputType.text,
-                // estilo do campo
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
-                  labelText: "inseri o rendimento com alcool",
+                  labelText: "inseri o rendimento com etanol",
                   icon: Icon(Icons.account_tree_sharp, color: Colors.green),
                 ),
 
@@ -106,11 +95,8 @@ class _PensandoState extends State<Pensando> {
             child: Card(
               margin: EdgeInsets.all(10),
               child: TextField(
-                // objeto para controle de entrada
                 controller: controlador3,
-                // tipo do teclado virtual
                 keyboardType: TextInputType.text,
-                // estilo do campo
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
                   labelText: "inseri o valor da gasolina",
@@ -125,11 +111,8 @@ class _PensandoState extends State<Pensando> {
             child: Card(
               margin: EdgeInsets.all(10),
               child: TextField(
-                // objeto para controle de entrada
                 controller: controlador4,
-                // tipo do teclado virtual
                 keyboardType: TextInputType.text,
-                // estilo do campo
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
                   labelText: "inseri o valor do etanol",
@@ -141,7 +124,6 @@ class _PensandoState extends State<Pensando> {
             ),
           ),
           Expanded(
-            // botão normal
             child: SizedBox.expand(
               child: Padding(
                 padding: EdgeInsets.all(10),
@@ -163,7 +145,7 @@ class _PensandoState extends State<Pensando> {
           Expanded(
             flex: 4,
             child: Center(
-              child: Text(resposta1, style: TextStyle(fontSize: 40)),
+              child: Text(Resposta, style: TextStyle(fontSize: 40)),
             ),
           ),
         ],
